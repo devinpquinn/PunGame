@@ -79,6 +79,14 @@ public class GameController : MonoBehaviour
     [Tooltip("Volume of the play button press and release sounds.")]
     [SerializeField, Range(0f, 1f)] float playButtonSoundVolume = 0.5f;
 
+    [Header("Cursor")]
+    [Tooltip("Cursor shown normally. Texture must be imported with Texture Type 'Cursor'. Leave unset to use the system cursor.")]
+    [SerializeField] Texture2D defaultCursor;
+    [Tooltip("Cursor shown while the left mouse button is held (clicking and dragging). Falls back to the default cursor if unset.")]
+    [SerializeField] Texture2D dragCursor;
+    [Tooltip("Pixel within the cursor textures that acts as the click point, measured from the top-left.")]
+    [SerializeField] Vector2 cursorHotspot = new Vector2(3f, 2f);
+
     [Header("Puzzle")]
     [Tooltip("The puzzle to load. When set, overrides the sentence/clip above.")]
     [SerializeField] PuzzleData puzzle;
@@ -128,6 +136,7 @@ public class GameController : MonoBehaviour
     bool playButtonReleaseSoundPending;
     bool isResolving;
     bool isFadingSelectionBox;
+    Texture2D currentCursor;
 
     CanvasGroup sentenceTextCanvasGroup;
     CanvasGroup deemphasizedTextCanvasGroup;
@@ -374,8 +383,26 @@ public class GameController : MonoBehaviour
         if (buttonImagePressed != null) buttonImagePressed.SetActive(pressed);
     }
 
+    void OnDisable()
+    {
+        currentCursor = null;
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+    }
+
+    void UpdateCursor(Mouse mouse)
+    {
+        bool dragging = mouse != null && mouse.leftButton.isPressed;
+        Texture2D target = dragging && dragCursor != null ? dragCursor : defaultCursor;
+        if (target == currentCursor) return;
+
+        currentCursor = target;
+        Cursor.SetCursor(target, target != null ? cursorHotspot : Vector2.zero, CursorMode.Auto);
+    }
+
     void Update()
     {
+        UpdateCursor(Mouse.current);
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
         {

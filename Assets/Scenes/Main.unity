@@ -191,6 +191,9 @@ MonoBehaviour:
   playButtonPressClip: {fileID: 8300000, guid: ff1f37ca146a39b44aed6b20ce392770, type: 3}
   playButtonReleaseClip: {fileID: 8300000, guid: cc921610eb5d771448a8749ed1021a72, type: 3}
   playButtonSoundVolume: 0.3
+  defaultCursor: {fileID: 2800000, guid: 44a45b1b5bc090547bb7306853ed690c, type: 3}
+  dragCursor: {fileID: 2800000, guid: 3d894de0399de4943bab3f579c0a0634, type: 3}
+  cursorHotspot: {x: 3, y: 2}
   puzzle: {fileID: 11400000, guid: 36048327d389bf94888da9081f0441df, type: 2}
   clueParent: {fileID: 1616859681}
   answerParent: {fileID: 962821262}
