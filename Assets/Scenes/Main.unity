@@ -160,7 +160,7 @@ MonoBehaviour:
   minSelectionBoxDimension: 40
   selectionCrossfadeDuration: 0.1
   dragThreshold: 50
-  correctSelectionColor: {r: 1, g: 0.5788235, b: 0.39999998, a: 1}
+  correctSelectionColor: {r: 1, g: 0.6503268, b: 0.5, a: 1}
   correctSelectionClip: {fileID: 8300000, guid: a492122f69b895040a2148b59908b411, type: 3}
   correctSelectionVolume: 0.5
   selectedTextAnimator: {fileID: 574250880}
@@ -690,7 +690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.5803922, b: 0.4, a: 1}
+  m_Color: {r: 1, g: 0.6503268, b: 0.5, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1990,7 +1990,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.5788235, b: 0.39999998, a: 1}
+  m_Color: {r: 1, g: 0.65000004, b: 0.5, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
