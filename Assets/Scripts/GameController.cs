@@ -80,11 +80,13 @@ public class GameController : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float playButtonSoundVolume = 0.5f;
 
     [Header("Cursor")]
-    [Tooltip("Cursor shown normally. Texture must be imported with Texture Type 'Cursor'. Leave unset to use the system cursor.")]
-    [SerializeField] Texture2D defaultCursor;
-    [Tooltip("Cursor shown while the left mouse button is held (clicking and dragging). Falls back to the default cursor if unset.")]
-    [SerializeField] Texture2D dragCursor;
-    [Tooltip("Pixel within the cursor textures that acts as the click point, measured from the top-left.")]
+    [Tooltip("UI Image drawn on the canvas in place of the OS cursor, so it is affected by post-processing. It is kept as the last sibling so it draws on top. Leave unset to use the OS cursor.")]
+    [SerializeField] Image cursorImage;
+    [Tooltip("Sprite shown on the cursor image normally.")]
+    [SerializeField] Sprite defaultCursorSprite;
+    [Tooltip("Sprite shown on the cursor image while the left mouse button is held (clicking and dragging). Falls back to the default sprite if unset.")]
+    [SerializeField] Sprite dragCursorSprite;
+    [Tooltip("Pixel within the cursor sprites that acts as the click point, measured from the sprite's top-left.")]
     [SerializeField] Vector2 cursorHotspot = new Vector2(3f, 2f);
 
     [Header("Puzzle")]
@@ -136,7 +138,6 @@ public class GameController : MonoBehaviour
     bool playButtonReleaseSoundPending;
     bool isResolving;
     bool isFadingSelectionBox;
-    Texture2D currentCursor;
 
     CanvasGroup sentenceTextCanvasGroup;
     CanvasGroup deemphasizedTextCanvasGroup;
@@ -180,6 +181,7 @@ public class GameController : MonoBehaviour
 
         Canvas canvas = sentenceText.canvas;
         uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        SetUpCursorImage();
 
         if (selectionBox != null)
         {
@@ -383,20 +385,54 @@ public class GameController : MonoBehaviour
         if (buttonImagePressed != null) buttonImagePressed.SetActive(pressed);
     }
 
+    void SetUpCursorImage()
+    {
+        if (cursorImage == null) return;
+
+        Cursor.visible = false;
+        cursorImage.raycastTarget = false;
+        cursorImage.transform.SetAsLastSibling();
+        RectTransform rt = cursorImage.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+    }
+
+    void OnEnable()
+    {
+        if (cursorImage != null) Cursor.visible = false;
+    }
+
     void OnDisable()
     {
-        currentCursor = null;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        Cursor.visible = true;
+        if (cursorImage != null) cursorImage.enabled = false;
     }
 
     void UpdateCursor(Mouse mouse)
     {
-        bool dragging = mouse != null && mouse.leftButton.isPressed;
-        Texture2D target = dragging && dragCursor != null ? dragCursor : defaultCursor;
-        if (target == currentCursor) return;
+        if (cursorImage == null) return;
 
-        currentCursor = target;
-        Cursor.SetCursor(target, target != null ? cursorHotspot : Vector2.zero, CursorMode.Auto);
+        Vector2 mousePos = mouse != null ? mouse.position.ReadValue() : Vector2.zero;
+        bool onScreen = mouse != null && Application.isFocused
+            && mousePos.x >= 0f && mousePos.y >= 0f && mousePos.x <= Screen.width && mousePos.y <= Screen.height;
+        cursorImage.enabled = onScreen;
+        if (!onScreen) return;
+
+        bool dragging = mouse.leftButton.isPressed;
+        Sprite sprite = dragging && dragCursorSprite != null ? dragCursorSprite : defaultCursorSprite;
+        if (sprite != null && cursorImage.sprite != sprite) cursorImage.sprite = sprite;
+
+        RectTransform rt = cursorImage.rectTransform;
+        if (cursorImage.sprite != null)
+        {
+            Rect r = cursorImage.sprite.rect;
+            rt.pivot = new Vector2(cursorHotspot.x / r.width, 1f - cursorHotspot.y / r.height);
+        }
+
+        var parent = (RectTransform)rt.parent;
+        Canvas canvas = cursorImage.canvas;
+        Camera cam = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, mousePos, cam, out Vector2 local))
+            rt.localPosition = new Vector3(local.x, local.y, 0f);
     }
 
     void Update()
