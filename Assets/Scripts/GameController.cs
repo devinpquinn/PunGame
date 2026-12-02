@@ -24,6 +24,8 @@ public class GameController : MonoBehaviour
     [SerializeField] CanvasGroup selectionBoxCanvasGroup;
     [Tooltip("Seconds the selection box takes to fade out after the mouse is released. The player cannot start a new selection until the fade completes.")]
     [SerializeField] float selectionBoxFadeDuration = 0.2f;
+    [Tooltip("While dragging, the selection box is hidden (via its Canvas Group) if its width or height is below this size, in the selection box parent's local units.")]
+    [SerializeField] float minSelectionBoxDimension = 10f;
     [Tooltip("Seconds the full sentence takes to crossfade into the deemphasized/selected text when a selection begins. Set to 0 to switch instantly.")]
     [SerializeField] float selectionCrossfadeDuration = 0.15f;
     [Tooltip("Pixels the mouse must move while held before selection starts.")]
@@ -1088,7 +1090,14 @@ public class GameController : MonoBehaviour
         RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPos, uiCamera, out Vector2 b);
 
         selectionBox.localPosition = (a + b) * 0.5f;
-        selectionBox.sizeDelta = new Vector2(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
+        Vector2 size = new Vector2(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
+        selectionBox.sizeDelta = size;
+
+        if (selectionBoxCanvasGroup != null)
+        {
+            bool tooSmall = size.x < minSelectionBoxDimension || size.y < minSelectionBoxDimension;
+            selectionBoxCanvasGroup.alpha = tooSmall ? 0f : 1f;
+        }
     }
 
     void SetSelecting(bool selecting)

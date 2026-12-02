@@ -157,6 +157,7 @@ MonoBehaviour:
   selectionBox: {fileID: 1342910069}
   selectionBoxCanvasGroup: {fileID: 1342910072}
   selectionBoxFadeDuration: 0.1
+  minSelectionBoxDimension: 40
   selectionCrossfadeDuration: 0.1
   dragThreshold: 50
   correctSelectionColor: {r: 1, g: 0.5788235, b: 0.39999998, a: 1}
