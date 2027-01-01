@@ -38,7 +38,7 @@ MonoBehaviour:
     acceptedPatterns:
     - do
     answerClip: {fileID: 8300000, guid: 5f8d4c758d8bae6479e2d0968d24bd0d, type: 3}
-  - clueText: narrow connecting strip of land, like Panama
+  - clueText: narrow connecting strip of land, like panama
     answerText: isthmus
     acceptedPatterns:
     - istmas
