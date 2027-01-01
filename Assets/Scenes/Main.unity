@@ -195,7 +195,7 @@ MonoBehaviour:
   defaultCursorSprite: {fileID: 21300000, guid: 1c2b3708912e27440816522923e8baac, type: 3}
   dragCursorSprite: {fileID: 21300000, guid: e71ba67a60c745bd82161b22abf84c3a, type: 3}
   cursorHotspot: {x: 3, y: 2}
-  puzzle: {fileID: 11400000, guid: 4ce4fa5fd2de35f45b30384b316a9532, type: 2}
+  puzzle: {fileID: 11400000, guid: 36048327d389bf94888da9081f0441df, type: 2}
   clueParent: {fileID: 1616859681}
   answerParent: {fileID: 962821262}
   cluePrefab: {fileID: 6001758109842653010, guid: 847f09f698625a541b3cef6ee8ba5546, type: 3}

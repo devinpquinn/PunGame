@@ -21,25 +21,25 @@ MonoBehaviour:
     - a lot
     - lot
     answerClip: {fileID: 8300000, guid: 891438d65314646439ff12c4885dd584, type: 3}
-  - clueText: flour and water mixture
-    answerText: dough
-    acceptedPatterns:
-    - do
-    answerClip: {fileID: 8300000, guid: 5f8d4c758d8bae6479e2d0968d24bd0d, type: 3}
-  - clueText: pronged utensil
-    answerText: fork
-    acceptedPatterns:
-    - for C
-    - for Ch
-    answerClip: {fileID: 8300000, guid: c1dbea44478365948a18fb893bdc6b72, type: 3}
-  - clueText: narrow connecting strip of land, like Panama
-    answerText: isthmus
-    acceptedPatterns:
-    - istmas
-    answerClip: {fileID: 8300000, guid: c030874d27953c849959358b6def3b60, type: 3}
   - clueText: between arm and hand
     answerText: wrist
     acceptedPatterns:
     - rist
     - hrist
     answerClip: {fileID: 8300000, guid: 4554fb422b640d54f9de46b95b54740b, type: 3}
+  - clueText: pronged utensil
+    answerText: fork
+    acceptedPatterns:
+    - for C
+    - for Ch
+    answerClip: {fileID: 8300000, guid: c1dbea44478365948a18fb893bdc6b72, type: 3}
+  - clueText: flour and water mixture
+    answerText: dough
+    acceptedPatterns:
+    - do
+    answerClip: {fileID: 8300000, guid: 5f8d4c758d8bae6479e2d0968d24bd0d, type: 3}
+  - clueText: narrow connecting strip of land, like Panama
+    answerText: isthmus
+    acceptedPatterns:
+    - istmas
+    answerClip: {fileID: 8300000, guid: c030874d27953c849959358b6def3b60, type: 3}
